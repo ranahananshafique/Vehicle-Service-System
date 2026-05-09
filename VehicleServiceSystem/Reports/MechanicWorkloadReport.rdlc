@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="WorkloadDS">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="WorkloadData">
+      <Fields>
+        <Field Name="Name"><DataField>Name</DataField></Field>
+        <Field Name="Specialization"><DataField>Specialization</DataField></Field>
+        <Field Name="TotalAssigned"><DataField>TotalAssigned</DataField></Field>
+        <Field Name="Completed"><DataField>Completed</DataField></Field>
+        <Field Name="InProgress"><DataField>InProgress</DataField></Field>
+        <Field Name="Pending"><DataField>Pending</DataField></Field>
+      </Fields>
+      <Query><DataSourceName>WorkloadDS</DataSourceName><CommandText>/* Local */</CommandText></Query>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="txtTitle">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>Mechanic Workload Report</Value><Style><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>0cm</Top><Left>0cm</Left><Height>1cm</Height><Width>18cm</Width>
+          </Textbox>
+          <Tablix Name="tblWorkload">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>4cm</Width></TablixColumn>
+                <TablixColumn><Width>3.5cm</Width></TablixColumn>
+                <TablixColumn><Width>2.5cm</Width></TablixColumn>
+                <TablixColumn><Width>2.5cm</Width></TablixColumn>
+                <TablixColumn><Width>2.5cm</Width></TablixColumn>
+                <TablixColumn><Width>2.5cm</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="hw1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Mechanic</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hw2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Specialization</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hw3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hw4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Completed</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hw5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>In Progress</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hw6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Pending</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>SteelBlue</BackgroundColor><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="dw1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Name.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="dw2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Specialization.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="dw3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TotalAssigned.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="dw4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Completed.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="dw5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!InProgress.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="dw6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Pending.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><PaddingLeft>2pt</PaddingLeft><Border><Style>Solid</Style></Border></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/><TablixMember/></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup></TablixMember><TablixMember><Group Name="Details3"/></TablixMember></TablixMembers></TablixRowHierarchy>
+            <DataSetName>WorkloadData</DataSetName>
+            <Top>1.2cm</Top><Left>0cm</Left><Height>1.2cm</Height><Width>17.5cm</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>5cm</Height>
+      </Body>
+      <Width>18cm</Width>
+      <Page><PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth><LeftMargin>1cm</LeftMargin><RightMargin>1cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin></Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

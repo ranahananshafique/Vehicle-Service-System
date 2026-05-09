@@ -1,0 +1,416 @@
+﻿Lab 15: Open Ended Lab
+Learning Objectives
+* Design a real-world relational database system with multiple interconnected entities.
+* Apply normalization techniques (up to 3NF) to eliminate redundancy and ensure data integrity.
+* Implement a complete database using SQL Server with proper constraints (PK, FK, UNIQUE, CHECK).
+* Perform data manipulation operations (CRUD) through an application interface.
+* Apply transaction control (TCL) to ensure consistency in multi-step operations.
+* Implement data-driven UI components such as DataGridView for dynamic data display.
+* Generate database-driven reports using RDLC.
+* Enforce data integrity and validation through both database and application layers.
+* Develop a complete end-to-end database-driven system rather than isolated queries.
+
+
+Outcomes 
+* Construct a normalized database schema for a complex system with multiple modules.
+* Implement relationships correctly (1–1, 1–M, M–N) using foreign keys and junction tables.
+* Develop and execute SQL queries for inserting, updating, deleting, and retrieving data.
+* Handle transactions safely, ensuring data consistency during operations like payments and updates.
+* Connect and operate a database through a C# application, performing real-time data operations.
+* Design functional user interfaces that interact with the database effectively.
+* Manage and display large datasets using DataGridView with proper interaction.
+* Generate meaningful reports based on stored data for analysis and decision-making.
+* Maintain data integrity by enforcing constraints and validation rules.
+* Build a fully functional database application system that simulates a real-world scenario.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Open Ended Lab
+
+
+CLO-4. Develop and test database solutions using a relational database management system, including data definition and manipulation.
+Vehicle Service & Maintenance Management System
+You are required to develop a complete Windows Forms application.
+Below are the mandatory forms and exact functionalities each form MUST implement.
+
+
+1. Login Form
+Students MUST implement:
+* Input fields:
+   * Username
+   * Password
+* Login button
+Functional Requirements:
+* Take credentials from user
+* Validate credentials from database
+* Identify user role:
+   * Admin
+   * Customer
+   * Mechanic
+* Redirect user to respective dashboard
+Restrictions:
+* No hardcoded login
+* Must fetch data from database
+2. Admin Dashboard
+This is the main control panel.
+Must contain buttons/navigation to:
+* Manage Customers
+* Manage Vehicles
+* Manage Mechanics
+* Manage Service Orders
+* Manage Service Requests
+* View Reports
+Functional Requirements:
+* Display summary:
+   * Total customers
+   * Total service requests
+   * Pending services
+   * Total unpaid bills
+3. Customer Management Form
+Students MUST implement:
+* Add new customer
+* Update customer details
+* Delete customer
+* View all customers
+Input Fields:
+* Name
+* CNIC / ID
+* Contact
+* Address
+Functional Requirements:
+* Validate inputs
+* Prevent duplicate entries
+* Show data in DataGridView
+4. Vehicle Management Form
+Students MUST implement:
+* Add vehicle
+* Update vehicle details
+* Delete vehicle
+* View all vehicles
+Input Fields:
+* Vehicle Number
+* Model
+* Type (Car, Bike, etc.)
+* Customer ID
+Functional Requirements:
+* Link vehicle with customer
+* Prevent duplicate vehicle numbers
+* Ensure each vehicle belongs to a valid customer
+
+
+
+
+5. Mechanic Management Form
+Students MUST implement:
+* Add mechanic
+* Update mechanic
+* Delete mechanic
+* View all mechanics
+Input Fields:
+* Name
+* Specialization (Engine, Electrical, etc.)
+* Contact
+Functional Requirements:
+* Display all mechanics in DataGridView
+* Allow selection for service assignment
+6. Service Order Form
+Students MUST implement:
+* Create service order
+* View all service orders
+* Update service status
+Input Fields:
+* Vehicle ID
+* Service Type
+* Estimated Cost
+* Service Date
+Functional Requirements:
+* Insert new service orders
+* Track service status (Pending / In Progress / Completed)
+* Show all service records
+7. Payment Form
+Students MUST implement:
+* Record payment
+Input Fields:
+* Service Order ID
+* Amount Paid
+* Payment Date
+Functional Requirements:
+* Update service bill after payment
+* Prevent overpayment
+* Show remaining amount
+8. Service Request Form (Customer)
+Students MUST implement:
+* Submit service request
+Input Fields:
+* Vehicle ID
+* Problem Description
+* Priority (Low/Medium/High)
+Functional Requirements:
+* Save request in database
+* Set initial status = “Pending”
+9. Service Management Form (Admin)
+Students MUST implement:
+* View all service requests
+* Assign request to mechanic
+Functional Requirements:
+* Select request
+* Assign mechanic
+* Update status to “In Progress”
+* Show request list in DataGridView
+10. Mechanic Work Handling Form
+Students MUST implement:
+* View assigned service tasks
+* Update service status
+Functional Requirements:
+* Change status:
+   * In Progress to Completed to Delivered
+* Add remarks/comments
+* Save updates
+
+
+11. Reports Form
+Students MUST implement:
+* Generate reports using RDLC
+Required Reports:
+1. Service Revenue Report
+2. Pending Services Report
+3. Mechanic Workload Report
+Functional Requirements:
+* Fetch data from database
+* Display in report viewer
+12. Search & Filter Functionality (Any 2 Forms)
+Students MUST implement:
+* Search by:
+   * Customer name
+   * Vehicle number
+   * Service request
+* Filtering options:
+   * Paid / Unpaid
+   * Service status
+13. DataGridView Requirements (ALL FORMS)
+Each form MUST:
+* Display records in DataGridView
+* Allow:
+   * Row selection
+   * Sorting
+   * Refresh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Database Requirements
+1. Login Form (Database Requirements)
+Students must:
+* Connect the login form to the Users table
+* Validate user credentials using database records
+* Retrieve user role after successful login
+* Redirect user based on role (Admin / Customer / Mechanic)
+* Ensure passwords are verified using database comparison only (no hardcoding)
+2. Admin Dashboard (Database Requirements)
+Students must:
+* Fetch summary data from the database only
+* Display:
+   * Total number of customers
+   * Total number of service requests
+   * Number of pending services
+   * Number of unpaid service bills
+* Ensure all values are dynamically loaded from database tables
+* No static or hardcoded values allowed
+3. Customer Management Form (Database Requirements)
+Students must:
+* Perform full CRUD operations using database tables
+* Store all customer information in database
+* Ensure:
+   * Each customer is linked with a valid user record
+* Display all customer records in tabular form (DataGridView)
+* Ensure updates reflect directly in database
+4. Vehicle Management Form (Database Requirements)
+Students must:
+* Maintain vehicle records in database
+* Ensure each vehicle is linked to a valid customer
+* Prevent duplication of vehicle numbers using database constraints
+* Store vehicle details permanently
+* Display all vehicle records from database
+5. Customer–Vehicle Mapping (Database Requirements)
+Students must:
+* Manage relationship between customers and vehicles using a relational table
+* Ensure:
+   * One customer can have multiple vehicles
+   * Each vehicle must belong to a valid customer
+* Maintain proper relationship consistency between customers and vehicles
+* Ensure no invalid or orphan records exist
+6. Mechanic Management Form (Database Requirements)
+Students must:
+* Store mechanic details in database tables
+* Ensure each mechanic is uniquely identified
+* Maintain specialization information (engine, electrical, etc.)
+* Perform CRUD operations on mechanic data
+* Display all mechanics dynamically from database
+7. Service Order Form (Database Requirements)
+Students must:
+* Generate and store service orders in database
+* Ensure each service order is linked to a vehicle
+* Maintain service status (Pending / In Progress / Completed) in database
+* Store service type, cost, and date information
+* Ensure all service records are stored permanently and retrieved dynamically
+8. Payment Form (Database Requirements)
+Students must:
+* Record all payments in database tables
+* Ensure each payment is linked to a specific service order
+* Maintain accurate payment history
+* Ensure service bill status updates are reflected in database after payment
+* Prevent invalid or duplicate payment entries using database validation
+9. Service Request Form (Customer Side)
+Students must:
+* Store all service requests in database
+* Ensure each request is linked to a valid vehicle
+* Store problem description, priority, and request date in database
+* Set initial status as pending (stored in database)
+* Display service request history from database
+10. Service Management Form (Admin Side)
+Students must:
+* Retrieve all service requests from database
+* Assign service requests to mechanics using database relationships
+* Update service status in database (Pending to In Progress to Completed)
+* Maintain proper service tracking in database tables
+* Ensure all changes are permanently stored
+11. Mechanic Work Handling Form
+Students must:
+* Retrieve assigned service tasks from database
+* Update service status directly in database
+* Store remarks/notes in database
+* Ensure service history is preserved
+* Ensure all updates are reflected in real time from database
+12. Reports Form (RDLC-Based)
+Students must:
+* Fetch all report data directly from database
+* Generate reports for:
+   * Service revenue
+   * Pending services
+   * Mechanic workload
+* Ensure reports are dynamically linked to database queries
+* Do not use manual or static report data
+13. Search & Filter Functionality (Any 2 Forms)
+Students must:
+* Implement search functionality using database queries
+* Allow filtering of records based on:
+   * Customer names
+   * Vehicle numbers
+   * Service status
+   * Dates
+* Ensure all filtering is performed through database, not application logic
+14. DataGridView Usage (All Forms)
+Students must:
+* Load all displayed data directly from database
+* Ensure every change (insert/update/delete) reflects immediately
+* Use database as the single source of truth for all grids
+* No manually stored or temporary display data allowed
+Submission Guidelines
+Submit the following files for the lab tasks:
+
+
+Group Information (IMPORTANT)
+* This is a group project
+* Maximum of 8 students per group
+* Only ONE student from each group will submit the project
+* All group members’:
+   * Names
+   * Roll Numbers
+must be clearly mentioned in the MS Word file
+1. MS Word File
+Include the following:
+Database Design
+   * Complete table structure
+   * Clearly mention:
+   * Table names
+   * Attributes
+   * Primary Keys
+   * Foreign Keys 
+Screenshots (COMPULSORY)
+Students must include clear screenshots of:
+   * Database creation in SQL Server (SSMS)
+   * Table creation
+   * Inserted records (sample data)
+   * C# Forms design (all major forms)
+   * Output of application:
+   * CRUD operations
+   * DataGridView display
+   * ReportViewer (RDLC reports)
+2. Required C# Files Only (DO NOT submit full project)
+Submit ONLY the following files:
+   * FormName.cs
+   * FormName.Designer.cs
+   * Program.cs
+These files MUST include:
+   * Database connectivity (ADO.NET)
+   * CRUD operations for all modules
+   * Form logic implementation
+   * Report generation using ReportViewer (RDLC)
+3. RDLC File
+   * Submit the .rdlc file(s) used in your project
+   * Reports must be properly designed and connected to database
+4. SQL File
+Submit a single SQL file containing:
+   * Database creation query
+   * All table creation scripts
+   * Constraints (PK, FK, CHECK, etc.)
+   * (Optional but recommended) sample data insertion
+File Naming Format (COMPULSORY)
+All submitted files must follow this format:
+Section_RollNo1_RollNo2_RollNo3_DB_OEL
+Example:
+B_i240123_i240456_i240789_DB_OEL
+Important Instructions
+   * Do NOT submit the complete Visual Studio project folder
+   * Do NOT submit unnecessary files
+   * Ensure all files are properly working and linked
+   * Incomplete submission will result in mark deduction
+Academic Integrity
+   * Each group must submit original work
+   * Copying from other groups or online sources is not allowed
+   * Similar submissions will be penalized
